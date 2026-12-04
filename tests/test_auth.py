@@ -1,4 +1,6 @@
+import logging
 from datetime import UTC, datetime, timedelta
+from io import StringIO
 from secrets import token_urlsafe
 
 import jwt
@@ -119,11 +121,15 @@ def test_viewer_reads_admin_writes_and_probe_is_read_only(anonymous_client, acco
     assert len(api.get("/alerts", headers=viewer).json()) == 1
 
 
-def test_validation_and_logs_do_not_echo_credentials(anonymous_client):
+def test_validation_and_logs_do_not_echo_credentials(anonymous_client, monkeypatch):
+    output = StringIO()
+    monkeypatch.setattr(logging.getLogger("netpulse").handlers[0], "stream", output)
     secret = token_urlsafe(24)
     response = anonymous_client.post("/auth/login", json={"username": " ", "password": {"data": secret}})
     assert response.status_code == 422
     assert secret not in response.text
+    assert secret not in output.getvalue()
+    assert "request_completed" in output.getvalue()
     assert all(set(item) == {"loc", "msg", "type"} for item in response.json()["detail"])
 
 

@@ -29,3 +29,9 @@ Argon2 stores a salted one-way verifier for each password. NetPulse signs a sepa
 Input validation removes raw values and context from 422 responses. Sensitive values stay out of request logs. Responses carry nosniff, frame denial and a strict-origin-when-cross-origin referrer policy. Direct CORS requests allow the configured dashboard origins and required methods and headers. The demo probe only reads a device record and simulates a delay.
 
 Implementation references [FastAPI yield dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), [pwdlib hashing](https://frankie567.github.io/pwdlib/guide/) and [PyJWT verification](https://pyjwt.readthedocs.io/en/stable/api.html).
+
+## Browser and local demo
+
+The React dashboard mounts protected views after sign-in and keeps the access token and profile in memory. It clears the session on sign-out or a 401 and displays failures from 403 responses without ending the session. Viewer accounts see read-only controls. The API independently checks write permissions.
+
+The demo seed inserts missing accounts and preserves existing hashes and roles. The final workspace database contains 17 devices, 4 alerts and 2 active demo users. Browser writes use a separate copy of the database. Local HTTP, interactive sign-in and short-lived access tokens are appropriate for this lab. Production deployment would need HTTPS, managed secrets and rate limiting. The lab has no MFA, refresh tokens, explicit token revocation or password reset.

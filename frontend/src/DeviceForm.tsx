@@ -1,13 +1,14 @@
 import { X } from 'lucide-react'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
-import { registerDevice, type Device, type DeviceStatus, type DeviceType } from './api'
+import type { Device, DeviceApi, DeviceStatus, DeviceType } from './api'
 
 function validIPv4(value: string) {
   const parts = value.split('.')
   return parts.length === 4 && parts.every(part => /^(0|[1-9]\d{0,2})$/.test(part) && Number(part) <= 255)
 }
 
-export default function DeviceForm({ onClose, onSaved }: {
+export default function DeviceForm({ registerDevice, onClose, onSaved }: {
+  registerDevice: DeviceApi['registerDevice']
   onClose: () => void
   onSaved: (device: Device) => void
 }) {
@@ -36,8 +37,12 @@ export default function DeviceForm({ onClose, onSaved }: {
       ip_address: String(form.get('ip_address')).trim(),
       status: form.get('status') as DeviceStatus,
     }
-    if (!device.device_id || !device.name || !validIPv4(device.ip_address)) {
-      setError('Enter a device ID, a name, and a valid IPv4 address.')
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(device.device_id)) {
+      setError('Use letters, numbers, hyphens or underscores for the device ID.')
+      return
+    }
+    if (!device.name || !validIPv4(device.ip_address)) {
+      setError('Enter a device name and a valid IPv4 address.')
       return
     }
 

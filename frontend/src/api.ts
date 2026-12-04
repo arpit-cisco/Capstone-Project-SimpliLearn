@@ -28,15 +28,23 @@ export class ApiError extends Error {
   }
 }
 
-export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+interface RequestAuth {
+  token: string
+  onUnauthorized?: () => void
+}
+
+async function request<T>(path: string, options: RequestInit, auth?: RequestAuth): Promise<T> {
+  const headers = new Headers(options.headers)
+  if (auth) headers.set('Authorization', 'Bearer ' + auth.token)
   let response: Response
   try {
-    response = await fetch('/api' + path, { ...options, redirect: 'error', credentials: 'omit' })
+    response = await fetch('/api' + path, { ...options, headers, redirect: 'error', credentials: 'omit' })
   } catch (error) {
     if (options.signal?.aborted) throw error
     throw new ApiError(0, 'Unable to reach NetPulse. Check your connection and try again.')
   }
   if (!response.ok) {
+    if (response.status === 401 && !options.signal?.aborted) auth?.onUnauthorized?.()
     const data: { detail?: unknown } = await response.json().catch(() => ({}))
     const errors: Record<number, string> = {
       403: 'Your account does not have permission for this action.',
@@ -46,28 +54,6 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
     throw new ApiError(response.status, detail ?? errors[response.status] ?? 'NetPulse could not complete the request.')
   }
   return response.json()
-}
-
-export function getDevices(filters: DeviceFilters, signal?: AbortSignal) {
-  const params = new URLSearchParams()
-  if (filters.search.trim()) params.set('search', filters.search.trim())
-  if (filters.status) params.set('status', filters.status)
-  if (filters.device_type) params.set('device_type', filters.device_type)
-  const query = params.size ? '?' + params.toString() : ''
-  return request<Device[]>('/devices' + query, { signal })
-}
-
-export function getSummary(signal?: AbortSignal) {
-  return request<DeviceSummary>('/devices/summary', { signal })
-}
-
-export function registerDevice(device: Device, signal?: AbortSignal) {
-  return request<Device>('/devices', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(device),
-    signal,
-  })
 }
 
 interface TypeCounts {
@@ -101,6 +87,50 @@ export interface DeviceAnalytics {
   latest_alerts: LatestAlert[]
 }
 
-export function getAnalytics(signal?: AbortSignal) {
-  return request<DeviceAnalytics>('/analytics/devices', { signal })
+export interface Profile {
+  username: string
+  role: 'admin' | 'viewer'
+  is_active: boolean
+  created_at: string
 }
+
+interface Token {
+  access_token: string
+  token_type: 'bearer'
+}
+
+export function createDeviceApi(auth?: RequestAuth) {
+  function call<T>(path: string, options: RequestInit = {}) {
+    return request<T>(path, options, auth)
+  }
+
+  function send<T>(path: string, method: 'POST' | 'PATCH', payload: unknown, signal?: AbortSignal) {
+    return call<T>(path, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    })
+  }
+
+  return {
+    logIn: (username: string, password: string, signal?: AbortSignal) =>
+      send<Token>('/auth/login', 'POST', { username, password }, signal),
+    getProfile: (signal?: AbortSignal) => call<Profile>('/auth/me', { signal }),
+    getDevices(filters: DeviceFilters, signal?: AbortSignal) {
+      const params = new URLSearchParams()
+      if (filters.search.trim()) params.set('search', filters.search.trim())
+      if (filters.status) params.set('status', filters.status)
+      if (filters.device_type) params.set('device_type', filters.device_type)
+      const query = params.size ? '?' + params.toString() : ''
+      return call<Device[]>('/devices' + query, { signal })
+    },
+    getSummary: (signal?: AbortSignal) => call<DeviceSummary>('/devices/summary', { signal }),
+    getAnalytics: (signal?: AbortSignal) => call<DeviceAnalytics>('/analytics/devices', { signal }),
+    registerDevice: (device: Device, signal?: AbortSignal) => send<Device>('/devices', 'POST', device, signal),
+    updateStatus: (deviceId: string, status: DeviceStatus, signal?: AbortSignal) =>
+      send<Device>('/devices/' + encodeURIComponent(deviceId) + '/status', 'PATCH', { status }, signal),
+  }
+}
+
+export type DeviceApi = ReturnType<typeof createDeviceApi>

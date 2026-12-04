@@ -1,18 +1,22 @@
-import { Activity, Boxes, CircleAlert, CircleCheck, Plus, Radio, Router, Search, Server, Waypoints } from 'lucide-react'
+import { Boxes, CircleAlert, CircleCheck, LogOut, Pencil, Plus, Radio, Router, Search, Server, UserRound, Waypoints } from 'lucide-react'
 import { useCallback, useState } from 'react'
-import { getAnalytics, getDevices, getSummary, type Device, type DeviceFilters, type DeviceSummary } from './api'
+import type { Device, DeviceApi, DeviceFilters, DeviceSummary, Profile } from './api'
+import { AuthProvider, useAuth } from './AuthContext'
+import Brand from './Brand'
 import Analytics from './Analytics'
 import DeviceForm from './DeviceForm'
+import LoginPage from './LoginPage'
+import StatusForm from './StatusForm'
 import { useResource } from './useResource'
 
 const typeIcons = { router: Router, switch: Waypoints, server: Server }
 
-function DeviceTable({ devices }: { devices: Device[] }) {
+function DeviceTable({ devices, onEdit }: { devices: Device[]; onEdit?: (device: Device) => void }) {
   return (
     <div className="table-scroll" tabIndex={0} aria-label="Device inventory table">
       <table>
         <thead>
-          <tr><th>Device name</th><th>Type</th><th>IP address</th><th>Status</th><th>Device ID</th></tr>
+          <tr><th>Device name</th><th>Type</th><th>IP address</th><th>Status</th><th>Device ID</th>{onEdit && <th>Actions</th>}</tr>
         </thead>
         <tbody>
           {devices.map(device => {
@@ -24,6 +28,8 @@ function DeviceTable({ devices }: { devices: Device[] }) {
                 <td className="mono">{device.ip_address}</td>
                 <td><span className={`status ${device.status}`}><span className="dot" />{device.status}</span></td>
                 <td className="mono device-id">{device.device_id}</td>
+                {onEdit && <td><button type="button" className="row-action" aria-label={'Change status for ' + device.name}
+                  onClick={() => onEdit(device)}><Pencil size={13} /> Edit</button></td>}
               </tr>
             )
           })}
@@ -51,21 +57,23 @@ function Summary({ summary }: { summary: DeviceSummary | null }) {
   )
 }
 
-export function Brand() {
-  return <a className="brand" href="#overview"><span className="brand-mark"><Activity size={23} /></span>NetPulse</a>
-}
-
 const emptyFilters: DeviceFilters = { search: '', status: '', device_type: '' }
 
-export default function App() {
+function Dashboard({ api, profile, signOut }: {
+  api: DeviceApi
+  profile: Profile
+  signOut: () => void
+}) {
+  const isAdmin = profile.role === 'admin'
+  const [editing, setEditing] = useState<Device | null>(null)
   const [filters, setFilters] = useState<DeviceFilters>(emptyFilters)
   const [adding, setAdding] = useState(false)
   const [notice, setNotice] = useState('')
   const [refresh, setRefresh] = useState(0)
-  const loadDevices = useCallback((signal: AbortSignal) => getDevices(filters, signal), [filters])
+  const loadDevices = useCallback((signal: AbortSignal) => api.getDevices(filters, signal), [api, filters])
   const inventory = useResource(loadDevices, refresh)
-  const summary = useResource(getSummary, refresh)
-  const analytics = useResource(getAnalytics, refresh)
+  const summary = useResource(api.getSummary, refresh)
+  const analytics = useResource(api.getAnalytics, refresh)
   const devices = inventory.value ?? []
   const filtered = Boolean(filters.search.trim() || filters.status || filters.device_type)
 
@@ -76,12 +84,23 @@ export default function App() {
     setRefresh(value => value + 1)
   }
 
+  function onStatusSaved(device: Device) {
+    setEditing(null)
+    setNotice(`${device.name} is now ${device.status}.`)
+    setRefresh(value => value + 1)
+  }
+
   return (
     <>
       <header className="topbar">
         <div className="shell topbar-inner">
           <Brand />
           <nav aria-label="Dashboard"><a href="#overview">Overview</a><a href="#analytics">Analytics</a><a href="#inventory">Inventory</a></nav>
+          <div className="account">
+            <span className="account-name"><UserRound size={15} /> {profile.username}</span>
+            <span className={`role ${profile.role}`} aria-label={'Role: ' + profile.role}>{profile.role}</span>
+            <button className="button secondary" type="button" onClick={signOut}><LogOut size={14} /> Sign out</button>
+          </div>
         </div>
       </header>
       <main className="shell workspace" id="overview">
@@ -103,7 +122,7 @@ export default function App() {
             <div className="inventory-actions">
               {!inventory.loading && !inventory.error &&
                 <span className="count">{devices.length} {devices.length === 1 ? 'device' : 'devices'}</span>}
-              <button type="button" className="button" onClick={() => { setNotice(''); setAdding(true) }}><Plus size={16} /> Add device</button>
+              {isAdmin && <button type="button" className="button" onClick={() => { setNotice(''); setAdding(true) }}><Plus size={16} /> Add device</button>}
             </div>
           </div>
           {notice && <p className="notice" role="status">{notice}</p>}
@@ -124,11 +143,23 @@ export default function App() {
           </div>
           {inventory.loading && <p className="state" role="status">Loading inventory…</p>}
           {inventory.error && <div className="state" role="alert">{inventory.error} <button type="button" className="button secondary" onClick={() => setRefresh(value => value + 1)}>Retry</button></div>}
-          {!inventory.loading && !inventory.error && (devices.length ? <DeviceTable devices={devices} /> :
+          {!inventory.loading && !inventory.error && (devices.length ? <DeviceTable devices={devices} onEdit={isAdmin ? setEditing : undefined} /> :
             <p className="state">{filtered ? 'No devices match your filters.' : 'No devices have been registered yet.'}</p>)}
         </section>
-        {adding && <DeviceForm onClose={() => setAdding(false)} onSaved={onSaved} />}
+        {isAdmin && adding && <DeviceForm registerDevice={api.registerDevice} onClose={() => setAdding(false)} onSaved={onSaved} />}
+        {isAdmin && editing && <StatusForm device={editing} updateStatus={api.updateStatus}
+          onClose={() => setEditing(null)} onSaved={onStatusSaved} />}
       </main>
     </>
   )
+}
+
+
+function AuthenticatedApp() {
+  const { api, profile, signOut } = useAuth()
+  return api && profile ? <Dashboard api={api} profile={profile} signOut={signOut} /> : <LoginPage />
+}
+
+export default function App() {
+  return <AuthProvider><AuthenticatedApp /></AuthProvider>
 }

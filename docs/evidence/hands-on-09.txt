@@ -1,0 +1,40 @@
+......................................................                   [100%]
+54 passed, 1 warning in 2.36s
+
+> netpulse-dashboard@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1749 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:  0.33 kB
+dist/assets/index-BsDOdcNk.css   13.62 kB │ gzip:  3.97 kB
+dist/assets/index-BsXlBYkX.js   248.54 kB │ gzip: 77.40 kB
+✓ built in 833ms
+
+git diff --check passed.
+
+Demo users: inserted=2, skipped=0
+Demo users: inserted=0, skipped=2
+devices|17
+alerts|4
+users|2
+admin|admin|1
+viewer|viewer|1
+ok
+.env
+netpulse.db
+backups/
+Captured login from live NetPulse
+Captured admin from live NetPulse
+Captured admin-inventory from live NetPulse
+Captured viewer from live NetPulse
+Captured viewer-inventory from live NetPulse
+Live API: missing token 401, invalid token 401, viewer write 403
+Captured mobile-login from live NetPulse
+Captured mobile-viewer from live NetPulse
+Isolated browser writes: admin registration 201, status update 200, new alert visible
+Browser verified sign-in error, session-only state, reload, logout, mobile width and return to login on a simulated 401
+Final workspace database: Viewer signs in and sees 17 devices at a true 390 × 844 mobile viewport

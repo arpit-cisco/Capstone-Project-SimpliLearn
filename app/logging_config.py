@@ -14,8 +14,9 @@ def safe_device_id(device_id: str) -> str:
 
 
 def redact_fields(_logger, _method, event):
-    for key in event.keys() & {key for key in event if key.lower() in SENSITIVE_KEYS}:
-        event[key] = "***"
+    for key in event:
+        if key.lower() in SENSITIVE_KEYS:
+            event[key] = "***"
     return event
 
 
