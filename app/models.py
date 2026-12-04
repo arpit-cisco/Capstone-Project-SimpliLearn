@@ -19,6 +19,7 @@ class DeviceRecord(BaseModel):
 
 
 class DeviceCreate(DeviceRecord):
+    device_id: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
     name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 
     model_config = ConfigDict(json_schema_extra={"examples": [{
@@ -59,7 +60,7 @@ class ProbeResponse(BaseModel):
 class DeviceQuery(BaseModel):
     status: DeviceStatus | None = None
     device_type: DeviceType | None = None
-    search: str | None = None
+    search: str | None = Field(default=None, max_length=120)
     limit: int | None = Field(default=None, ge=1, le=100)
     offset: int | None = Field(default=None, ge=0)
 

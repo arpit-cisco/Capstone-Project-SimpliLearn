@@ -1,11 +1,13 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
-from os import getenv
 from typing import Annotated
 
 from fastapi import Depends, Request
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+
+
+from app.config import DATABASE_URL
 
 
 class Base(DeclarativeBase):
@@ -22,7 +24,7 @@ def make_engine(url: str):
     return database
 
 
-engine = make_engine(getenv("NETPULSE_DATABASE_URL", "sqlite:///./netpulse.db"))
+engine = make_engine(DATABASE_URL)
 SessionLocal = sessionmaker(engine)
 
 
@@ -42,7 +44,8 @@ def session_scope(factory=SessionLocal, *, write: bool = False) -> Iterator[Sess
 
 
 def get_session(request: Request) -> Iterator[Session]:
-    with session_scope(write=request.method in {"POST", "PATCH"}) as session:
+    device_write = request.method in {"POST", "PATCH"} and request.url.path.startswith("/devices")
+    with session_scope(write=device_write) as session:
         yield session
 
 

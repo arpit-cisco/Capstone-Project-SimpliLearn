@@ -64,3 +64,5 @@ Each seed or cleanup backs up the SQLite file into the ignored `backups/` direct
 SQLite uses `GROUP BY` to count device statuses and `LEFT OUTER JOIN` to include devices with zero alerts. An `INNER JOIN` with `HAVING COUNT(...) > 1` finds repeat events. A window-function subquery ranks each device’s alerts by timestamp and ID, then the endpoint returns the most recent per device. The recorded query plan shows a primary-key lookup for joined devices and temporary sorting for grouped and ranked results. The small lab dataset runs without a new index.
 
 The Hands-on 9 schema checkpoint adds a users table and a [security assessment](SECURITY_ASSESSMENT.md).
+
+The secured API exposes `POST /auth/login` and `GET /auth/me`. Use Swagger’s **Authorize** control with the returned bearer token to explore protected endpoints. The [security assessment](SECURITY_ASSESSMENT.md) lists route permissions. Copy `.env.example` to `.env` for local configuration. An empty signing key generates a random process-local key. Configure a strong stable key if tokens must survive a backend restart.
