@@ -2,17 +2,17 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
+from app.db.database import DatabaseSession
 from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceSummary, ProbeResponse, StatusUpdate
-from app.repositories.device_repository import InMemoryDeviceRepository
+from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceRepository
 from app.services.device_service import DeviceService
 from app.services.probe import simulate_device_probe
 
 router = APIRouter()
-repository = InMemoryDeviceRepository()
 
 
-def get_service() -> DeviceService:
-    return DeviceService(repository)
+def get_service(session: DatabaseSession) -> DeviceService:
+    return DeviceService(SQLAlchemyDeviceRepository(session))
 
 
 Service = Annotated[DeviceService, Depends(get_service)]
@@ -46,11 +46,14 @@ def update_status(device_id: str, update: StatusUpdate, service: Service) -> Dev
     return service.update_status(device_id, update.status)
 
 
+def get_probe_device(device_id: str, service: Service) -> DeviceResponse:
+    return service.get_device(device_id)
+
+
 @router.get("/devices/{device_id}/probe", response_model=ProbeResponse,
             responses={404: {"description": "Device was not found"}})
-async def probe(device_id: str, service: Service) -> dict[str, str | bool]:
-    service.get_device(device_id)
-    return await simulate_device_probe(device_id)
+async def probe(device: Annotated[DeviceResponse, Depends(get_probe_device)]) -> dict[str, str | bool]:
+    return await simulate_device_probe(device.device_id)
 
 
 @router.get("/alerts", response_model=list[AlertResponse])

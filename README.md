@@ -20,3 +20,7 @@ python -m pytest -q
 The first checkpoint stores data in memory. A restart clears devices and alerts. A repository with the same operations can provide durable storage while preserving the service rules.
 
 Hands-on 2 adds `GET /devices/summary` and a simulated `GET /devices/{device_id}/probe`. Run `python -m examples.async_probe_demo` to compare three sequential waits against concurrent waits. Probes leave device status and alerts untouched.
+
+From Hands-on 3 onward, SQLite stores devices and alerts across restarts in the ignored `netpulse.db`. A request-scoped session commits a status change and its alert together or rolls both back. Run `python -m examples.sqlite_crud_demo` for CRUD against a disposable SQLite file.
+
+Uvicorn serves FastAPI over ASGI, which supports asynchronous endpoints and long-lived connections. WSGI uses a synchronous request/response interface. The async probe delegates its synchronous database lookup to a FastAPI dependency that runs in a worker thread, then awaits the simulated check on the event loop.
