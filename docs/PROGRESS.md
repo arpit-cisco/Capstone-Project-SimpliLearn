@@ -3,3 +3,4 @@
 | Checkpoint | Work |
 | --- | --- |
 | Hands-on 1 | Modular FastAPI API, IPv4 validation, in-memory storage, offline transition alerts and isolated service tests |
+| Hands-on 2 | Repository protocol, summary, centralized errors and asyncio probe |

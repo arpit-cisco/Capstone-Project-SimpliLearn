@@ -52,3 +52,18 @@ def test_repeated_offline_update_does_not_alert_again(service, router_device):
     service.update_status(router_device.device_id, "offline")
     service.update_status(router_device.device_id, "offline")
     assert len(service.list_alerts()) == 1
+
+
+def test_empty_summary(service):
+    assert service.get_device_summary() == {
+        "total_devices": 0, "online_count": 0, "offline_count": 0, "device_types": [],
+    }
+
+
+def test_populated_summary(service, router_device):
+    service.register(router_device)
+    service.register(router_device.model_copy(update={"device_id": "SW-102", "device_type": "switch"}))
+    service.register(router_device.model_copy(update={"device_id": "RTR-103", "status": "offline"}))
+    assert service.get_device_summary() == {
+        "total_devices": 3, "online_count": 2, "offline_count": 1, "device_types": ["router", "switch"],
+    }

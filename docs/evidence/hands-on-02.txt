@@ -1,0 +1,39 @@
+GET /health -> 200
+{"status": "ok"}
+GET /openapi.json -> 200
+  GET,POST /devices
+  GET /devices/summary
+  GET /devices/{device_id}
+  PATCH /devices/{device_id}/status
+  GET /devices/{device_id}/probe
+  GET /alerts
+  GET /health
+POST /devices -> 201
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "online"}
+POST /devices -> 409
+{"detail": "Device RTR-101 already exists."}
+POST /devices -> 201
+{"device_id": "SW-102", "device_type": "switch", "ip_address": "192.168.10.2", "name": "Floor Switch", "status": "online"}
+GET /devices/summary -> 200
+{"device_types": ["router", "switch"], "offline_count": 0, "online_count": 2, "total_devices": 2}
+PATCH /devices/RTR-101/status -> 200
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "offline"}
+GET /alerts -> 200
+[{"device_id": "RTR-101", "message": "Device RTR-101 went offline.", "timestamp": "2026-12-04T05:03:43.003856Z"}]
+PATCH /devices/RTR-101/status -> 200
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "offline"}
+GET /alerts -> 200
+[{"device_id": "RTR-101", "message": "Device RTR-101 went offline.", "timestamp": "2026-12-04T05:03:43.003856Z"}]
+GET /devices/RTR-101/probe -> 200
+{"device_id": "RTR-101", "reachable": true, "simulated": true}
+GET /devices/summary -> 200
+{"device_types": ["router", "switch"], "offline_count": 1, "online_count": 1, "total_devices": 2}
+GET /devices/missing -> 404
+{"detail": "Device missing was not found."}
+PATCH /devices/RTR-101/status -> 422
+{"detail": [{"ctx": {"expected": "'online' or 'offline'"}, "input": "bad", "loc": ["body", "status"], "msg": "Input should be 'online' or 'offline'", "type": "literal_error"}]}
+Sequential (0.603s): [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'SRV-103', 'reachable': True, 'simulated': True}]
+Concurrent (0.202s): [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'SRV-103', 'reachable': True, 'simulated': True}]
+.........                                                                [100%]
+9 passed in 0.27s
+New process: in-memory storage empty

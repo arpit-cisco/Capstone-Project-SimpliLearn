@@ -18,3 +18,5 @@ python -m pytest -q
 ```
 
 The first checkpoint stores data in memory. A restart clears devices and alerts. A repository with the same operations can provide durable storage while preserving the service rules.
+
+Hands-on 2 adds `GET /devices/summary` and a simulated `GET /devices/{device_id}/probe`. Run `python -m examples.async_probe_demo` to compare three sequential waits against concurrent waits. Probes leave device status and alerts untouched.
