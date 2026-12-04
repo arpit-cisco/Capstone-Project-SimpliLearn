@@ -43,3 +43,11 @@ def test_pagination_orders_and_preserves_list_contract(inventory):
 @pytest.mark.parametrize("query", ["limit=0", "limit=101", "offset=-1"])
 def test_invalid_page_is_unprocessable(inventory, query):
     assert inventory.get(f"/devices?{query}").status_code == 422
+
+
+@pytest.mark.parametrize("changes", [
+    {"name": " "}, {"device_type": "other"}, {"ip_address": "192.168.1.999"},
+])
+def test_registration_validation(client, device_json, changes):
+    assert client.post("/devices", json={**device_json, **changes}).status_code == 422
+    assert client.get("/devices").json() == []

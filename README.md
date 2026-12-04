@@ -44,3 +44,5 @@ npm run dev
 ```
 
 Open [the dashboard](http://127.0.0.1:5173). The seed inserts missing demo devices and skips IP addresses already present. The dashboard requests the FastAPI inventory through the Vite `/api` proxy. The API accepts `status`, `device_type`, `search` (name or IP), `limit` (1–100) and `offset` (0 or higher). With offset alone, the page size is 25. With neither paging parameter, the API returns all matches in device ID order.
+
+Hands-on 6 adds registration from the **Add device** form and combined search, status and device-type filters. The table requests filtered results from the API. The status cards continue to show the full inventory.
