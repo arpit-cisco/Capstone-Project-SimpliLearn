@@ -1,0 +1,40 @@
+{% extends "devices/base.html" %}
+{% block title %}Overview · NetPulse{% endblock %}
+{% block content %}
+  <section class="hero" aria-labelledby="overview-title">
+    <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-copy">
+      <h1 id="overview-title">Device overview</h1>
+      <p>See what’s online and find the devices at each location.</p>
+      <a class="button hero-button" href="{% url 'devices:inventory' %}">Browse inventory <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="stat-grid" aria-label="Inventory summary">
+    <article class="stat total">
+      <span class="stat-icon" aria-hidden="true"><span></span></span>
+      <div><h2>Total devices</h2><p>{{ metrics.total }}</p></div>
+    </article>
+    <article class="stat online">
+      <span class="stat-icon" aria-hidden="true"><span></span></span>
+      <div><h2>Online devices</h2><p>{{ metrics.online }}</p></div>
+    </article>
+    <article class="stat offline">
+      <span class="stat-icon" aria-hidden="true"><span></span></span>
+      <div><h2>Offline devices</h2><p>{{ metrics.offline }}</p></div>
+    </article>
+    <article class="stat locations">
+      <span class="stat-icon" aria-hidden="true"><span></span></span>
+      <div><h2>Locations</h2><p>{{ metrics.locations }}</p></div>
+    </article>
+  </section>
+  <section class="panel" aria-labelledby="preview-title">
+    <div class="panel-heading">
+      <div>
+        <h2 id="preview-title">Device inventory</h2>
+        {% if devices %}<p>First {{ devices|length }} devices by ID</p>{% endif %}
+      </div>
+      <a class="text-link" href="{% url 'devices:inventory' %}">View all <span aria-hidden="true">→</span></a>
+    </div>
+    {% include "devices/device_table.html" %}
+  </section>
+{% endblock %}

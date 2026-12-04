@@ -1,0 +1,37 @@
+{% if devices %}
+  <div class="table-scroll" role="region" aria-label="Device inventory table" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Device</th>
+          <th scope="col">Type</th>
+          <th scope="col">IP address</th>
+          <th scope="col">Status</th>
+          <th scope="col">Location</th>
+          <th scope="col">Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for device in devices %}
+          <tr>
+            <th scope="row">
+              <span class="device-name">{{ device.device_name }}</span>
+              <span class="device-id">{{ device.device_id }}</span>
+            </th>
+            <td>{{ device.get_device_type_display }}</td>
+            <td class="ip">{{ device.ip_address }}</td>
+            <td>
+              <span class="status-badge {{ device.status|lower }}">{{ device.get_status_display }}</span>
+            </td>
+            <td>{{ device.location }}</td>
+            <td><time datetime="{{ device.created_at|date:'c' }}">{{ device.created_at|date:"d M Y" }}</time></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% elif has_filters %}
+  <p class="empty-state">No devices match your filters. <a href="{% url 'devices:inventory' %}">Clear filters</a></p>
+{% else %}
+  <p class="empty-state">No devices have been registered yet.</p>
+{% endif %}

@@ -1,0 +1,17 @@
+System check identified no issues (0 silenced).
+Creating test database for alias 'default'...
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.130s
+
+OK
+Destroying test database for alias 'default'...
+Found 12 test(s).
+System check identified no issues (0 silenced).
+7 objects imported automatically (use -v 2 for details).
+
+Empty dashboard HTTP 200 {'total': 0, 'online': 0, 'offline': 0, 'locations': 0}
+Temporary Admin created through Django's interactive prompts.
+Captured 02-dashboard-empty
+Captured 02-admin-add-device
+Verified empty dashboard, Add device login redirect and Admin create/change/delete on isolated data

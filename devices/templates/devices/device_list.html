@@ -1,0 +1,36 @@
+{% extends "devices/base.html" %}
+{% block title %}Inventory · NetPulse{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Device inventory</h1>
+    <p>Search and filter registered routers, switches and servers.</p>
+  </div>
+  <section class="panel" aria-label="Search and filter devices">
+    <form class="filter-form" method="get" action="{% url 'devices:inventory' %}">
+      <div class="filter-control search">
+        {{ form.search.label_tag }}
+        {{ form.search }}
+        {{ form.search.errors }}
+      </div>
+      <div class="filter-control">
+        {{ form.device_type.label_tag }}
+        {{ form.device_type }}
+        {{ form.device_type.errors }}
+      </div>
+      <div class="filter-control">
+        {{ form.status.label_tag }}
+        {{ form.status }}
+        {{ form.status.errors }}
+      </div>
+      <div class="filter-actions">
+        <button class="button primary" type="submit">Apply filters</button>
+        <a class="button secondary" href="{% url 'devices:inventory' %}">Clear filters</a>
+      </div>
+    </form>
+    <div class="results-bar">
+      <strong>{{ devices|length }} device{{ devices|length|pluralize }}</strong>
+      {% if has_filters %}<span>Filtered results</span>{% endif %}
+    </div>
+    {% include "devices/device_table.html" %}
+  </section>
+{% endblock %}
