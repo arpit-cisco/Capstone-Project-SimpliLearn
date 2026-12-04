@@ -30,3 +30,17 @@ Uvicorn serves FastAPI over ASGI, which supports asynchronous endpoints and long
 Send `X-Request-ID: lab-trace-401` with a request to find its events in the application logs. The same ID appears in the response header. A request ID follows one HTTP request, while a device ID identifies a saved inventory record. INFO records show normal operations, WARNING records show rejected domain operations, and ERROR records identify unexpected failures. `request_completed` also records the route template, status code and duration. Add `--no-access-log` to Uvicorn to rely on the structured application logs for requests.
 
 Top-level fields named password, token, api_key, authorization or secret are masked. Avoid logging request bodies, credentials, full query strings or nested sensitive data.
+
+## React dashboard and sample inventory
+
+The frontend uses Node.js 20.19+ or 22.12+. With the backend listening on port 8000, run the following from the project root.
+
+```sh
+python -m scripts.seed_devices
+cd frontend
+npm ci
+npm run build
+npm run dev
+```
+
+Open [the dashboard](http://127.0.0.1:5173). The seed inserts missing demo devices and skips IP addresses already present. The dashboard requests the FastAPI inventory through the Vite `/api` proxy. The API accepts `status`, `device_type`, `search` (name or IP), `limit` (1–100) and `offset` (0 or higher). With offset alone, the page size is 25. With neither paging parameter, the API returns all matches in device ID order.

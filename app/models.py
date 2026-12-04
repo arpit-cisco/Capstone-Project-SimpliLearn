@@ -2,7 +2,9 @@ from datetime import datetime
 from ipaddress import IPv4Address
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.config import DEFAULT_PAGE_SIZE
 
 DeviceType = Literal["router", "switch", "server"]
 DeviceStatus = Literal["online", "offline"]
@@ -48,3 +50,16 @@ class ProbeResponse(BaseModel):
     device_id: str
     reachable: bool
     simulated: bool
+
+
+class DeviceQuery(BaseModel):
+    status: DeviceStatus | None = None
+    device_type: DeviceType | None = None
+    search: str | None = None
+    limit: int | None = Field(default=None, ge=1, le=100)
+    offset: int | None = Field(default=None, ge=0)
+
+    def page_size(self) -> int | None:
+        if self.limit is None and self.offset is not None:
+            return DEFAULT_PAGE_SIZE
+        return self.limit

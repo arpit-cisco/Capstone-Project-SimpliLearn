@@ -1,12 +1,12 @@
 from typing import Protocol
 
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus
+from app.models import AlertResponse, DeviceCreate, DeviceQuery, DeviceResponse, DeviceStatus
 
 
 class DeviceRepository(Protocol):
     def add_device(self, device: DeviceCreate) -> DeviceResponse: ...
 
-    def list_devices(self) -> list[DeviceResponse]: ...
+    def list_devices(self, query: DeviceQuery | None = None) -> list[DeviceResponse]: ...
 
     def get_device(self, device_id: str) -> DeviceResponse | None: ...
 

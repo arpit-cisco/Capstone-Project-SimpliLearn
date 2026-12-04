@@ -1,0 +1,20 @@
+POST /devices -> 201 Request ID present: True
+Demo devices: inserted=15, skipped=0
+Demo devices: inserted=0, skipped=15
+........................                                                 [100%]
+24 passed, 1 warning in 0.48s
+
+> netpulse-dashboard@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1742 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:  0.34 kB
+dist/assets/index-BwjJuEOd.css    5.76 kB │ gzip:  2.12 kB
+dist/assets/index-C2d1fQwY.js   230.34 kB │ gzip: 72.27 kB
+✓ built in 1.17s
+Captured dashboard from live dashboard
+Captured live Swagger endpoints

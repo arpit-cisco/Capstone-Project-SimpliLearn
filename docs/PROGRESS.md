@@ -6,3 +6,4 @@
 | Hands-on 2 | Repository protocol, summary, centralized errors and asyncio probe |
 | Hands-on 3 | SQLite persistence, function-scoped transactions, rollback verification and CRUD demo |
 | Hands-on 4 | JSON events, request correlation, safe error details and rendered field redaction |
+| Hands-on 5 | API list filters and paging, official 15 device demo rows and React inventory dashboard |

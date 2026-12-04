@@ -1,10 +1,10 @@
 from datetime import UTC
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.db.models import AlertRow, DeviceRow
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus
+from app.models import AlertResponse, DeviceCreate, DeviceQuery, DeviceResponse, DeviceStatus
 
 
 def device_response(row: DeviceRow) -> DeviceResponse:
@@ -28,8 +28,20 @@ class SQLAlchemyDeviceRepository:
         self.session.add(row)
         return device_response(row)
 
-    def list_devices(self) -> list[DeviceResponse]:
-        rows = self.session.scalars(select(DeviceRow).order_by(DeviceRow.device_id))
+    def list_devices(self, query: DeviceQuery | None = None) -> list[DeviceResponse]:
+        statement = select(DeviceRow).order_by(DeviceRow.device_id)
+        if query is not None:
+            if query.status:
+                statement = statement.where(DeviceRow.status == query.status)
+            if query.device_type:
+                statement = statement.where(DeviceRow.device_type == query.device_type)
+            if query.search and (search := query.search.strip()):
+                statement = statement.where(or_(
+                    DeviceRow.name.icontains(search, autoescape=True),
+                    DeviceRow.ip_address.icontains(search, autoescape=True),
+                ))
+            statement = statement.limit(query.page_size()).offset(query.offset)
+        rows = self.session.scalars(statement)
         return [device_response(row) for row in rows]
 
     def get_device(self, device_id: str) -> DeviceResponse | None:

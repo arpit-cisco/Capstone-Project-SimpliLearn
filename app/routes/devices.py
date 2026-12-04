@@ -1,11 +1,11 @@
 from typing import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.db.database import DatabaseSession
 from app.logging_config import safe_device_id
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceSummary, ProbeResponse, StatusUpdate
+from app.models import AlertResponse, DeviceCreate, DeviceQuery, DeviceResponse, DeviceSummary, ProbeResponse, StatusUpdate
 from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceRepository
 from app.services.device_service import DeviceService
 from app.services.probe import simulate_device_probe
@@ -29,8 +29,8 @@ def register(device: DeviceCreate, service: Service) -> DeviceResponse:
 
 
 @router.get("/devices", response_model=list[DeviceResponse])
-def list_devices(service: Service) -> list[DeviceResponse]:
-    return service.list_devices()
+def list_devices(service: Service, query: Annotated[DeviceQuery, Query()]) -> list[DeviceResponse]:
+    return service.list_devices(query)
 
 
 @router.get("/devices/summary", response_model=DeviceSummary)

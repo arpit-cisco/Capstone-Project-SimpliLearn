@@ -2,7 +2,7 @@ import structlog
 
 from app.events import create_offline_alert
 from app.logging_config import safe_device_id
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus
+from app.models import AlertResponse, DeviceCreate, DeviceQuery, DeviceResponse, DeviceStatus
 from app.repositories.contracts import DeviceRepository
 
 
@@ -34,8 +34,8 @@ class DeviceService:
         logger.info("device_registered", device_id=safe_device_id(created.device_id))
         return created
 
-    def list_devices(self) -> list[DeviceResponse]:
-        return self.repository.list_devices()
+    def list_devices(self, query: DeviceQuery | None = None) -> list[DeviceResponse]:
+        return self.repository.list_devices(query)
 
     def get_device(self, device_id: str) -> DeviceResponse:
         device = self.repository.get_device(device_id)

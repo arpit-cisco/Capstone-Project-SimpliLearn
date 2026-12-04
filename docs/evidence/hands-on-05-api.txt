@@ -1,0 +1,6 @@
+/devices: HTTP 200; rows=16; request ID present=True
+/devices?status=offline: HTTP 200; rows=4; request ID present=True
+/devices?device_type=router: HTTP 200; rows=6; request ID present=True
+/devices?search=Cisco: HTTP 200; rows=2; request ID present=True
+/devices?limit=5&offset=5: HTTP 200; rows=5; request ID present=True
+/devices?limit=101: HTTP 422; rows=validation error; request ID present=True
