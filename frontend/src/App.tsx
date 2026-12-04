@@ -1,6 +1,7 @@
 import { Activity, Boxes, CircleAlert, CircleCheck, Plus, Radio, Router, Search, Server, Waypoints } from 'lucide-react'
 import { useCallback, useState } from 'react'
-import { getDevices, getSummary, type Device, type DeviceFilters, type DeviceSummary } from './api'
+import { getAnalytics, getDevices, getSummary, type Device, type DeviceFilters, type DeviceSummary } from './api'
+import Analytics from './Analytics'
 import DeviceForm from './DeviceForm'
 import { useResource } from './useResource'
 
@@ -64,6 +65,7 @@ export default function App() {
   const loadDevices = useCallback((signal: AbortSignal) => getDevices(filters, signal), [filters])
   const inventory = useResource(loadDevices, refresh)
   const summary = useResource(getSummary, refresh)
+  const analytics = useResource(getAnalytics, refresh)
   const devices = inventory.value ?? []
   const filtered = Boolean(filters.search.trim() || filters.status || filters.device_type)
 
@@ -79,7 +81,7 @@ export default function App() {
       <header className="topbar">
         <div className="shell topbar-inner">
           <Brand />
-          <nav aria-label="Dashboard"><a href="#overview">Overview</a><a href="#inventory">Inventory</a></nav>
+          <nav aria-label="Dashboard"><a href="#overview">Overview</a><a href="#analytics">Analytics</a><a href="#inventory">Inventory</a></nav>
         </div>
       </header>
       <main className="shell workspace" id="overview">
@@ -93,6 +95,8 @@ export default function App() {
         </section>
         <Summary summary={summary.value} />
         {summary.error && <p className="notice error" role="alert">Device counts are unavailable. {summary.error}</p>}
+        <Analytics data={analytics.value} loading={analytics.loading} error={analytics.error}
+          retry={() => setRefresh(value => value + 1)} />
         <section className="surface inventory" id="inventory" aria-labelledby="inventory-title">
           <div className="panel-heading">
             <div><h2 id="inventory-title">Device inventory</h2><p>Registered routers, switches and servers</p></div>

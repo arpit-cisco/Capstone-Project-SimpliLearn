@@ -30,9 +30,8 @@ SessionLocal = sessionmaker(engine)
 def session_scope(factory=SessionLocal, *, write: bool = False) -> Iterator[Session]:
     session = factory()
     try:
-        if write:
-            # Take SQLite's write lock before the service reads the previous state.
-            session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        # Read scopes share a snapshot. Write scopes lock before reading previous state.
+        session.connection().exec_driver_sql("BEGIN IMMEDIATE" if write else "BEGIN")
         yield session
         session.commit()
     except BaseException:

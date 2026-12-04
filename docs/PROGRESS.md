@@ -8,3 +8,4 @@
 | Hands-on 4 | JSON events, request correlation, safe error details and rendered field redaction |
 | Hands-on 5 | API list filters and paging, official 15 device demo rows and React inventory dashboard |
 | Hands-on 6 | Add Device form, backend search and filters, and full-inventory summary cards |
+| Hands-on 7 | SQLite aggregation, join and latest-alert queries, React analytics, repeatable demo alerts and source archive |

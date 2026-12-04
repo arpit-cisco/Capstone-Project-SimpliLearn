@@ -46,3 +46,19 @@ npm run dev
 Open [the dashboard](http://127.0.0.1:5173). The seed inserts missing demo devices and skips IP addresses already present. The dashboard requests the FastAPI inventory through the Vite `/api` proxy. The API accepts `status`, `device_type`, `search` (name or IP), `limit` (1–100) and `offset` (0 or higher). With offset alone, the page size is 25. With neither paging parameter, the API returns all matches in device ID order.
 
 Hands-on 6 adds registration from the **Add device** form and combined search, status and device-type filters. The table requests filtered results from the API. The status cards continue to show the full inventory.
+
+## SQLite analytics
+
+`GET /analytics/devices` returns online and offline counts grouped by type, total and per-device alerts, devices with multiple alerts, and the latest alert from up to five distinct devices.
+
+```sh
+python -m scripts.seed_alerts
+python -m scripts.seed_alerts
+python -m examples.sqlite_query_plan
+# Optional cleanup
+python -m scripts.seed_alerts --cleanup
+```
+
+Each seed or cleanup backs up the SQLite file into the ignored `backups/` directory first. The seed attaches four marked demo alerts to existing demo devices. Repeating it skips those records. Cleanup removes only those marked entries.
+
+SQLite uses `GROUP BY` to count device statuses and `LEFT OUTER JOIN` to include devices with zero alerts. An `INNER JOIN` with `HAVING COUNT(...) > 1` finds repeat events. A window-function subquery ranks each device’s alerts by timestamp and ID, then the endpoint returns the most recent per device. The recorded query plan shows a primary-key lookup for joined devices and temporary sorting for grouped and ranked results. The small lab dataset runs without a new index.

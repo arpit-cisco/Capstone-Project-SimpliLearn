@@ -1,0 +1,47 @@
+...............................                                          [100%]
+31 passed, 1 warning in 0.61s
+
+> netpulse-dashboard@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1745 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:  0.33 kB
+dist/assets/index-DWpxs5jd.css   10.51 kB │ gzip:  3.25 kB
+dist/assets/index-y--rihPn.js   240.84 kB │ gzip: 75.15 kB
+✓ built in 788ms
+Backed up SQLite to backups/netpulse-20261204T051317317948Z.db
+Demo alerts: inserted=4, skipped=0, ids=[1, 2, 3, 4]
+Backed up SQLite to backups/netpulse-20261204T051317735870Z.db
+Demo alerts: inserted=0, skipped=4, ids=[]
+
+Device distribution
+SCAN devices
+USE TEMP B-TREE FOR GROUP BY
+
+All device alert counts (LEFT OUTER JOIN)
+SCAN devices USING INDEX sqlite_autoindex_devices_1
+SEARCH alerts USING AUTOMATIC COVERING INDEX (device_id=?) LEFT-JOIN
+USE TEMP B-TREE FOR ORDER BY
+
+Repeated alerts (INNER JOIN / HAVING)
+SCAN alerts
+SEARCH devices USING INDEX sqlite_autoindex_devices_1 (device_id=?)
+USE TEMP B-TREE FOR GROUP BY
+USE TEMP B-TREE FOR ORDER BY
+
+Latest alert per device
+CO-ROUTINE anon_1
+CO-ROUTINE (subquery-3)
+SCAN alerts
+USE TEMP B-TREE FOR ORDER BY
+SCAN (subquery-3)
+SCAN anon_1
+SEARCH devices USING INDEX sqlite_autoindex_devices_1 (device_id=?)
+USE TEMP B-TREE FOR ORDER BY
+
+SQLite integrity: ok
+Captured analytics from live dashboard

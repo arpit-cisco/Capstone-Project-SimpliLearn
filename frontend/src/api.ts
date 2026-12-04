@@ -69,3 +69,38 @@ export function registerDevice(device: Device, signal?: AbortSignal) {
     signal,
   })
 }
+
+interface TypeCounts {
+  device_type: DeviceType
+  online: number
+  offline: number
+}
+
+interface AlertCount {
+  device_id: string
+  device_name: string
+  alert_count: number
+}
+
+interface LatestAlert {
+  id: number
+  device_id: string
+  device_name: string
+  message: string
+  timestamp: string
+}
+
+export interface DeviceAnalytics {
+  total_devices: number
+  online_count: number
+  offline_count: number
+  by_type: TypeCounts[]
+  total_alerts: number
+  alert_counts: AlertCount[]
+  repeated_alert_devices: AlertCount[]
+  latest_alerts: LatestAlert[]
+}
+
+export function getAnalytics(signal?: AbortSignal) {
+  return request<DeviceAnalytics>('/analytics/devices', { signal })
+}

@@ -67,3 +67,31 @@ class DeviceQuery(BaseModel):
         if self.limit is None and self.offset is not None:
             return DEFAULT_PAGE_SIZE
         return self.limit
+
+
+class TypeCounts(BaseModel):
+    device_type: DeviceType
+    online: int
+    offline: int
+
+
+class AlertCount(BaseModel):
+    device_id: str
+    device_name: str
+    alert_count: int
+
+
+class AlertAnalytics(AlertResponse):
+    id: int
+    device_name: str
+
+
+class DeviceAnalytics(BaseModel):
+    total_devices: int
+    online_count: int
+    offline_count: int
+    by_type: list[TypeCounts]
+    total_alerts: int
+    alert_counts: list[AlertCount]
+    repeated_alert_devices: list[AlertCount]
+    latest_alerts: list[AlertAnalytics]
