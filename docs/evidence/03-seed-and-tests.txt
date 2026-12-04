@@ -1,0 +1,25 @@
+Demo devices created=15 existing=0 total=15
+Demo devices created=0 existing=15 total=15
+System check identified no issues (0 silenced).
+No changes detected
+devices
+ [X] 0001_initial
+Creating test database for alias 'default'...
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.103s
+
+OK
+Destroying test database for alias 'default'...
+Found 16 test(s).
+System check identified no issues (0 silenced).
+7 objects imported automatically (use -v 2 for details).
+
+all() first three: ['BLR-R01 · Bengaluru Transit Router', 'BLR-S01 · Bengaluru Floor Switch', 'BLR-V01 · Bengaluru File Server']
+count(): 15
+filter(status=ONLINE): 11
+filter(status=OFFLINE): 4
+filter(device_type=ROUTER): 5
+filter(location='Chennai'): 3
+filter(device_name__icontains='server'): 5
+Distinct locations: 5

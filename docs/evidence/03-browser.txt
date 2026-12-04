@@ -1,0 +1,8 @@
+Temporary Admin created through Django's interactive prompts.
+Demo devices created=15 existing=0 total=15
+Captured 03-dashboard
+Captured 03-inventory-filters
+Verified name/location search, combined type and status filters, and Clear filters
+Captured 03-django-admin
+Verified Django Admin device list, ID search, type/status filters and Add device link
+Captured 03-dashboard-mobile
