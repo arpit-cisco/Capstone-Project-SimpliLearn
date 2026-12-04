@@ -1,0 +1,22 @@
+GET /health -> 200
+{"status": "ok"}
+GET /openapi.json -> 200
+  GET,POST /devices
+  GET /devices/{device_id}
+  PATCH /devices/{device_id}/status
+  GET /alerts
+  GET /health
+POST /devices -> 201
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "online"}
+POST /devices -> 409
+{"detail": "Device RTR-101 already exists."}
+PATCH /devices/RTR-101/status -> 200
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "offline"}
+GET /alerts -> 200
+[{"device_id": "RTR-101", "message": "Device RTR-101 went offline.", "timestamp": "2026-12-04T05:00:14.720278Z"}]
+PATCH /devices/RTR-101/status -> 200
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "offline"}
+GET /alerts -> 200
+[{"device_id": "RTR-101", "message": "Device RTR-101 went offline.", "timestamp": "2026-12-04T05:00:14.720278Z"}]
+......                                                                   [100%]
+6 passed in 0.06s
