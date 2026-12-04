@@ -1,6 +1,12 @@
+import structlog
+
 from app.events import create_offline_alert
+from app.logging_config import safe_device_id
 from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus
 from app.repositories.contracts import DeviceRepository
+
+
+logger = structlog.get_logger("netpulse.devices")
 
 
 class DeviceError(Exception):
@@ -24,7 +30,9 @@ class DeviceService:
     def register(self, device: DeviceCreate) -> DeviceResponse:
         if self.repository.get_device(device.device_id):
             raise DeviceAlreadyExistsError(device.device_id)
-        return self.repository.add_device(device)
+        created = self.repository.add_device(device)
+        logger.info("device_registered", device_id=safe_device_id(created.device_id))
+        return created
 
     def list_devices(self) -> list[DeviceResponse]:
         return self.repository.list_devices()
@@ -38,6 +46,9 @@ class DeviceService:
     def update_status(self, device_id: str, status: DeviceStatus) -> DeviceResponse:
         previous = self.get_device(device_id)
         current = self.repository.update_status(device_id, status)
+        if previous.status != status:
+            logger.info("device_status_changed", device_id=safe_device_id(device_id),
+                        previous_status=previous.status, status=status)
         if previous.status == "online" and status == "offline":
             create_offline_alert(self.repository, device_id)
         return current

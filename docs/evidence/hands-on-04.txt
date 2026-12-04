@@ -1,0 +1,69 @@
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"method": "GET", "path": "/health", "status_code": 200, "duration_ms": 6.27, "event": "request_completed", "request_id": "57f1d30a72eb4ee39655ea2d427a3c9e", "level": "info", "timestamp": "2026-12-04T05:05:35.765508Z"}
+{"method": "GET", "path": "[unmatched]", "status_code": 200, "duration_ms": 16.53, "event": "request_completed", "request_id": "367b02999f7c47a0bc02cd9ec43eb941", "level": "info", "timestamp": "2026-12-04T05:05:35.783447Z"}
+{"device_id": "RTR-101", "event": "device_registration_requested", "request_id": "1da8d9491e954ee39b78a6534839685c", "level": "info", "timestamp": "2026-12-04T05:05:35.786129Z"}
+{"device_id": "RTR-101", "event": "device_registered", "request_id": "1da8d9491e954ee39b78a6534839685c", "level": "info", "timestamp": "2026-12-04T05:05:35.788793Z"}
+{"method": "POST", "path": "/devices", "status_code": 201, "duration_ms": 7.64, "event": "request_completed", "request_id": "1da8d9491e954ee39b78a6534839685c", "level": "info", "timestamp": "2026-12-04T05:05:35.792367Z"}
+{"device_id": "RTR-101", "event": "device_registration_requested", "request_id": "73fa4175a7e846f2ab945fda174aa317", "level": "info", "timestamp": "2026-12-04T05:05:35.793868Z"}
+{"error_type": "DeviceAlreadyExistsError", "device_id": "RTR-101", "event": "device_request_rejected", "request_id": "73fa4175a7e846f2ab945fda174aa317", "level": "warning", "timestamp": "2026-12-04T05:05:35.794516Z"}
+{"method": "POST", "path": "/devices", "status_code": 409, "duration_ms": 1.68, "event": "request_completed", "request_id": "73fa4175a7e846f2ab945fda174aa317", "level": "info", "timestamp": "2026-12-04T05:05:35.794869Z"}
+{"device_id": "SW-102", "event": "device_registration_requested", "request_id": "40a52304a6734fc3b5d297967009f373", "level": "info", "timestamp": "2026-12-04T05:05:35.796073Z"}
+{"device_id": "SW-102", "event": "device_registered", "request_id": "40a52304a6734fc3b5d297967009f373", "level": "info", "timestamp": "2026-12-04T05:05:35.796334Z"}
+{"method": "POST", "path": "/devices", "status_code": 201, "duration_ms": 3.25, "event": "request_completed", "request_id": "40a52304a6734fc3b5d297967009f373", "level": "info", "timestamp": "2026-12-04T05:05:35.798813Z"}
+{"method": "GET", "path": "/devices/summary", "status_code": 200, "duration_ms": 2.07, "event": "request_completed", "request_id": "1fe7afe1864649f1861bd5d3faed407b", "level": "info", "timestamp": "2026-12-04T05:05:35.801600Z"}
+{"device_id": "RTR-101", "previous_status": "online", "status": "offline", "event": "device_status_changed", "request_id": "lab-trace-401", "level": "info", "timestamp": "2026-12-04T05:05:35.803382Z"}
+{"device_id": "RTR-101", "event": "offline_alert_created", "request_id": "lab-trace-401", "level": "info", "timestamp": "2026-12-04T05:05:35.803558Z"}
+{"method": "PATCH", "path": "/devices/{device_id}/status", "status_code": 200, "duration_ms": 4.57, "event": "request_completed", "request_id": "lab-trace-401", "level": "info", "timestamp": "2026-12-04T05:05:35.806835Z"}
+{"method": "GET", "path": "/alerts", "status_code": 200, "duration_ms": 1.86, "event": "request_completed", "request_id": "af034d4168c54067be5415230eebcb1d", "level": "info", "timestamp": "2026-12-04T05:05:35.809374Z"}
+{"method": "PATCH", "path": "/devices/{device_id}/status", "status_code": 200, "duration_ms": 1.39, "event": "request_completed", "request_id": "f2579163fc1941788966d9dc94698272", "level": "info", "timestamp": "2026-12-04T05:05:35.811382Z"}
+{"method": "GET", "path": "/alerts", "status_code": 200, "duration_ms": 0.96, "event": "request_completed", "request_id": "b488b126ef5c4987afa63893853fd2fa", "level": "info", "timestamp": "2026-12-04T05:05:35.812920Z"}
+{"method": "GET", "path": "/devices/{device_id}/probe", "status_code": 200, "duration_ms": 202.93, "event": "request_completed", "request_id": "38c99c7552eb4beda09cdac4612797db", "level": "info", "timestamp": "2026-12-04T05:05:36.016326Z"}
+{"method": "GET", "path": "/devices/summary", "status_code": 200, "duration_ms": 2.26, "event": "request_completed", "request_id": "71efdf4d18f94a2bb5efb91ba2dc14da", "level": "info", "timestamp": "2026-12-04T05:05:36.019973Z"}
+{"error_type": "DeviceNotFoundError", "device_id": "missing", "event": "device_request_rejected", "request_id": "3e9fac0c558f4d82b6122bcb32b715b7", "level": "warning", "timestamp": "2026-12-04T05:05:36.022968Z"}
+{"method": "GET", "path": "/devices/{device_id}", "status_code": 404, "duration_ms": 2.34, "event": "request_completed", "request_id": "3e9fac0c558f4d82b6122bcb32b715b7", "level": "info", "timestamp": "2026-12-04T05:05:36.023467Z"}
+{"method": "PATCH", "path": "/devices/{device_id}/status", "status_code": 422, "duration_ms": 1.23, "event": "request_completed", "request_id": "b6df14969a9a421bb04298cd96d4e5f1", "level": "info", "timestamp": "2026-12-04T05:05:36.025574Z"}
+GET /health -> 200
+{"status": "ok"}
+GET /openapi.json -> 200
+  GET,POST /devices
+  GET /devices/summary
+  GET /devices/{device_id}
+  PATCH /devices/{device_id}/status
+  GET /devices/{device_id}/probe
+  GET /alerts
+  GET /health
+POST /devices -> 201
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "online"}
+POST /devices -> 409
+{"detail": "Device RTR-101 already exists."}
+POST /devices -> 201
+{"device_id": "SW-102", "device_type": "switch", "ip_address": "192.168.10.2", "name": "Floor Switch", "status": "online"}
+GET /devices/summary -> 200
+{"device_types": ["router", "switch"], "offline_count": 0, "online_count": 2, "total_devices": 2}
+PATCH /devices/RTR-101/status -> 200
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "offline"}
+X-Request-ID: lab-trace-401
+GET /alerts -> 200
+[{"device_id": "RTR-101", "message": "Device RTR-101 went offline.", "timestamp": "2026-12-04T05:05:35.803481Z"}]
+PATCH /devices/RTR-101/status -> 200
+{"device_id": "RTR-101", "device_type": "router", "ip_address": "192.168.10.1", "name": "Branch Router", "status": "offline"}
+GET /alerts -> 200
+[{"device_id": "RTR-101", "message": "Device RTR-101 went offline.", "timestamp": "2026-12-04T05:05:35.803481Z"}]
+GET /devices/RTR-101/probe -> 200
+{"device_id": "RTR-101", "reachable": true, "simulated": true}
+GET /devices/summary -> 200
+{"device_types": ["router", "switch"], "offline_count": 1, "online_count": 1, "total_devices": 2}
+GET /devices/missing -> 404
+{"detail": "Device missing was not found."}
+PATCH /devices/RTR-101/status -> 422
+{"detail": [{"ctx": {"expected": "'online' or 'offline'"}, "input": "bad", "loc": ["body", "status"], "msg": "Input should be 'online' or 'offline'", "type": "literal_error"}]}
+{"token": "***", "device_id": "RTR-TEST", "event": "redaction", "level": "info", "timestamp": "2026-12-04T05:05:36.271219Z"}
+..................                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_tracing.py::test_request_id[None-False]
+  .venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 1 warning in 0.58s

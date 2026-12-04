@@ -13,7 +13,7 @@ class Base(DeclarativeBase):
 
 
 def make_engine(url: str):
-    database = create_engine(url, connect_args={"check_same_thread": False})
+    database = create_engine(url, hide_parameters=True, connect_args={"check_same_thread": False})
 
     @event.listens_for(database, "connect")
     def enable_foreign_keys(connection, _record):

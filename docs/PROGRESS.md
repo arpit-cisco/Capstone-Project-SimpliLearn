@@ -5,3 +5,4 @@
 | Hands-on 1 | Modular FastAPI API, IPv4 validation, in-memory storage, offline transition alerts and isolated service tests |
 | Hands-on 2 | Repository protocol, summary, centralized errors and asyncio probe |
 | Hands-on 3 | SQLite persistence, function-scoped transactions, rollback verification and CRUD demo |
+| Hands-on 4 | JSON events, request correlation, safe error details and rendered field redaction |

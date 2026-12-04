@@ -24,3 +24,9 @@ Hands-on 2 adds `GET /devices/summary` and a simulated `GET /devices/{device_id}
 From Hands-on 3 onward, SQLite stores devices and alerts across restarts in the ignored `netpulse.db`. A request-scoped session commits a status change and its alert together or rolls both back. Run `python -m examples.sqlite_crud_demo` for CRUD against a disposable SQLite file.
 
 Uvicorn serves FastAPI over ASGI, which supports asynchronous endpoints and long-lived connections. WSGI uses a synchronous request/response interface. The async probe delegates its synchronous database lookup to a FastAPI dependency that runs in a worker thread, then awaits the simulated check on the event loop.
+
+## Request tracing
+
+Send `X-Request-ID: lab-trace-401` with a request to find its events in the application logs. The same ID appears in the response header. A request ID follows one HTTP request, while a device ID identifies a saved inventory record. INFO records show normal operations, WARNING records show rejected domain operations, and ERROR records identify unexpected failures. `request_completed` also records the route template, status code and duration. Add `--no-access-log` to Uvicorn to rely on the structured application logs for requests.
+
+Top-level fields named password, token, api_key, authorization or secret are masked. Avoid logging request bodies, credentials, full query strings or nested sensitive data.
