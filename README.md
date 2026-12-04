@@ -62,3 +62,5 @@ python -m scripts.seed_alerts --cleanup
 Each seed or cleanup backs up the SQLite file into the ignored `backups/` directory first. The seed attaches four marked demo alerts to existing demo devices. Repeating it skips those records. Cleanup removes only those marked entries.
 
 SQLite uses `GROUP BY` to count device statuses and `LEFT OUTER JOIN` to include devices with zero alerts. An `INNER JOIN` with `HAVING COUNT(...) > 1` finds repeat events. A window-function subquery ranks each device’s alerts by timestamp and ID, then the endpoint returns the most recent per device. The recorded query plan shows a primary-key lookup for joined devices and temporary sorting for grouped and ranked results. The small lab dataset runs without a new index.
+
+The Hands-on 9 schema checkpoint adds a users table and a [security assessment](SECURITY_ASSESSMENT.md).

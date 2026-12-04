@@ -1,0 +1,19 @@
+Pre-auth SQLite backup: backups/netpulse-20261204T051436821763Z.db
+.................................                                        [100%]
+33 passed, 1 warning in 0.80s
+
+> netpulse-dashboard@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1745 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:  0.33 kB
+dist/assets/index-DWpxs5jd.css   10.51 kB │ gzip:  3.25 kB
+dist/assets/index-y--rihPn.js   240.84 kB │ gzip: 75.15 kB
+✓ built in 809ms
+devices|17
+alerts|4
+users|0
